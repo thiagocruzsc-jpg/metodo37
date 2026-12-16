@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17191e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Método 3/7">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Método 3/7</title>
+<style>
+:root{color-scheme:dark;--bg:#101216;--panel:#1b1e24;--line:#30343d;--muted:#a8adb8;--orange:#f28a32}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f7f7;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 15px calc(25px + env(safe-area-inset-bottom))}
+header{background:#1b1e24;border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0}
+h1{font-size:23px;margin:0 0 6px}h1 span,.orange{color:var(--orange)}.sub,.muted{color:var(--muted);font-size:13px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}.tabs button,button{border:1px solid var(--line);border-radius:11px;background:#242831;color:white;padding:11px 8px;font-weight:650}
+button.active,.primary{background:var(--orange);color:#171717;border-color:var(--orange)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;margin:12px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.bar{height:7px;background:#30343d;border-radius:8px;margin:12px 0 5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--orange)}
+.exercise{display:flex;gap:10px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}
+.check{width:35px;height:35px;flex-shrink:0}.exercise main{flex:1}.exercise strong{display:block;margin:3px 0}.tag{font-size:11px;color:var(--orange);font-weight:800}
+input{background:#11141a;color:white;border:1px solid var(--line);border-radius:9px;padding:10px;width:100%;margin-top:6px}
+.timer{text-align:center;font-size:52px;font-weight:750;margin:8px}.actions{display:flex;gap:8px}.actions button{flex:1}
+.small{font-size:12px;color:var(--muted)}.weekrow{display:flex;gap:10px;align-items:center;padding:9px 0}.weekrow input{width:19px;height:19px;accent-color:var(--orange);margin:0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}
+</style></head><body>
+<header><div class="row"><h1>MÉTODO <span>3/7</span></h1><b class="small">4 DIAS</b></div><div class="sub">Seu treino • Seu ritmo • Sua evolução</div><div style="font-size:22px;font-weight:800;margin-top:16px">3 → 4 → 5 → 6 → 7 <span class="orange">×2</span></div><div class="sub">50 repetições • 15s entre degraus</div></header>
+<nav class="tabs" id="tabs"><button class="active" data-day="0">SEG<br>A</button><button data-day="1">TER<br>B</button><button data-day="2">QUI<br>C</button><button data-day="3">SEX<br>D</button></nav>
+<section class="card"><div class="row"><div><div class="tag" id="daytag">TREINO A</div><h2 id="dayname" style="margin:4px 0">Peito + Tríceps</h2></div><span class="small" id="daycount">1 de 4</span></div><div class="bar"><i id="progress" style="width:0%"></i></div><div class="small" id="progressText">0 de 5 exercícios concluídos</div></section>
+<section class="card"><div class="tag">EXERCÍCIOS DO DIA</div><div id="exercises"></div></section>
+<section class="card"><div class="tag">CRONÔMETRO DE DESCANSO</div><div class="timer" id="clock">00:15</div><div class="small" style="text-align:center" id="timerStatus">Pronto para começar</div><div class="actions" style="margin-top:12px"><button class="primary" id="start">Iniciar</button><button id="pause">Pausar</button><button id="reset">Zerar</button></div><div class="actions" style="margin-top:8px"><button data-seconds="15">15s</button><button data-seconds="60">60s</button><button data-seconds="150">2min30</button></div></section>
+<section class="card"><div class="tag">REGISTRO DE CARGAS</div><p class="small">Os pesos ficam salvos neste iPhone.</p><div id="loads"></div><button class="primary" style="width:100%;margin-top:12px" id="save">Salvar cargas</button><p class="small" id="saveStatus"></p></section>
+<section class="card"><div class="tag">CHECKLIST SEMANAL</div><div id="weekly"></div><p class="small">Quarta: descanso. Sábado e domingo: livres ou cardio leve.</p></section>
+<section class="card"><div class="tag">COMO FUNCIONA A ESCADA 3/7</div><p class="small">Faça 3, 4, 5, 6 e 7 repetições, descansando 15 segundos entre degraus. Descanse 2min30 e repita a escada inteira. Total: 50 repetições. Use uma carga com a qual faria 10 a 12 repetições com boa técnica.</p><p class="small">Aquecimento: 5 minutos + 2 séries leves no primeiro exercício. Entre exercícios: 2 a 3 minutos.</p></section>
+<footer>Método 3/7 • Seus dados são salvos localmente neste aparelho.</footer>
+<script>
+const plans=[
+{name:"Peito + Tríceps",items:[["PEITO","Supino máquina ou halteres","ESCADA 3/7","Carga para 10 a 12 reps. Halteres ou máquina; nunca barra sem travas."],["PEITO","Crucifixo no cabo (crossover)","3 × 12–15","Acessório • 60s entre séries."],["TRÍCEPS","Tríceps na polia (corda)","ESCADA 3/7","Cotovelos colados no tronco; abre a corda no final."],["TRÍCEPS","Tríceps francês na polia","3 × 10–12","Acessório • 60s entre séries."],["ABDÔMEN","Crunch na polia","ESCADA 3/7","Enrola a coluna, não puxa com os braços."]]},
+{name:"Costas + Bíceps",items:[["COSTAS","Puxada frontal na polia","ESCADA 3/7","Peito aberto, sem balançar."],["COSTAS","Remada na máquina ou cabo","3 × 10–12","Acessório • 1min30 entre séries."],["BÍCEPS","Rosca direta com halteres","ESCADA 3/7","Cotovelos parados, desce controlando."],["BÍCEPS","Rosca martelo","3 × 10–12","Acessório • 60s entre séries."],["ANTEBRAÇO","Rosca de punho","ESCADA 3/7","Antebraço apoiado, só o punho move."]]},
+{name:"Pernas completas",items:[["QUADRÍCEPS","Cadeira extensora","ESCADA 3/7","Segura 1s no topo de cada repetição."],["QUADRÍCEPS + GLÚTEO","Leg press","3 × 10–12","Acessório • 2min entre séries."],["POSTERIOR DE COXA","Mesa flexora","ESCADA 3/7","Quadril colado no banco, sem levantar o tronco."],["GLÚTEO","Elevação pélvica","3 × 10–12","Acessório • 2min entre séries."],["PANTURRILHA","Panturrilha na máquina","ESCADA 3/7","Desce até alongar e sobe até a ponta."]]},
+{name:"Ombros + extras",items:[["OMBRO LATERAL","Elevação lateral (halteres ou cabo)","ESCADA 3/7","Carga para 10 a 12 reps, sem impulso do tronco."],["OMBRO","Desenvolvimento com halteres","3 × 8–12","Acessório • 1min30 entre séries."],["OMBRO POSTERIOR","Crucifixo inverso na máquina","3 × 12–15","Acessório • 60s entre séries."],["TRAPÉZIO","Encolhimento com halteres","3 × 12–15","Acessório • 60s entre séries."],["ABDÔMEN","Elevação de joelhos na paralela","ESCADA 3/7","Sem balançar; sobe enrolando o quadril."]]}
+];
+const defaults={day:0,done:plans.map(p=>p.items.map(()=>false)),loads:{},week:[false,false,false,false],history:[]};
+let state;try{state={...defaults,...JSON.parse(localStorage.getItem("metodo37-data")||"{}")}}catch(e){state=defaults}
+let day=state.day||0,remaining=15,chosen=15,tick=null;
+const $=id=>document.getElementById(id),save=()=>{state.day=day;localStorage.setItem("metodo37-data",JSON.stringify(state))};
+function render(){document.querySelectorAll("[data-day]").forEach(b=>b.classList.toggle("active",+b.dataset.day===day));$("daytag").textContent="TREINO "+String.fromCharCode(65+day);$("dayname").textContent=plans[day].name;$("daycount").textContent=(day+1)+" de 4";let n=state.done[day].filter(Boolean).length;$("progress").style.width=(n/5*100)+"%";$("progressText").textContent=n+" de 5 exercícios concluídos";
+$("exercises").innerHTML=plans[day].items.map((e,i)=>`<div class="exercise"><button class="check ${state.done[day][i]?"active":""}" data-check="${i}">${state.done[day][i]?"✓":"○"}</button><main><div class="tag">${e[0]}</div><strong>${e[1]}</strong><div class="small">${e[2]}</div><div class="small">${e[3]}</div></main></div>`).join("");
+$("loads").innerHTML=plans[day].items.map((e,i)=>`<label class="small">${e[1]}<input data-load="${i}" placeholder="Carga em kg" value="${state.loads[day+"-"+i]||""}"></label>`).join("");
+$("weekly").innerHTML=["Segunda • Peito + Tríceps","Terça • Costas + Bíceps","Quinta • Pernas completas","Sexta • Ombros + extras"].map((x,i)=>`<label class="weekrow"><input type="checkbox" data-week="${i}" ${state.week[i]?"checked":""}>${x}</label>`).join("");}
+$("tabs").onclick=e=>{let b=e.target.closest("[data-day]");if(b){day=+b.dataset.day;save();render()}};
+$("exercises").onclick=e=>{let b=e.target.closest("[data-check]");if(b){let i=+b.dataset.check;state.done[day][i]=!state.done[day][i];save();render()}};
+$("loads").oninput=e=>{if(e.target.dataset.load!==undefined)state.loads[day+"-"+e.target.dataset.load]=e.target.value;save()};
+$("save").onclick=()=>{$("saveStatus").textContent="Cargas salvas neste iPhone.";save()};
+$("weekly").onchange=e=>{if(e.target.dataset.week!==undefined){state.week[+e.target.dataset.week]=e.target.checked;save()}};
+function show(){ $("clock").textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0")}
+function stop(){clearInterval(tick);tick=null}
+function setTime(s){stop();chosen=s;remaining=s;show();$("timerStatus").textContent="Descanso configurado"}
+document.querySelectorAll("[data-seconds]").forEach(b=>b.onclick=()=>setTime(+b.dataset.seconds));
+$("start").onclick=()=>{if(tick)return;if(remaining<=0)remaining=chosen;$("timerStatus").textContent="Descansando";tick=setInterval(()=>{remaining--;show();if(remaining<=0){stop();$("timerStatus").textContent="Descanso concluído!";if(navigator.vibrate)navigator.vibrate([250,100,250])}},1000)};
+$("pause").onclick=()=>{stop();$("timerStatus").textContent="Pausado"};
+$("reset").onclick=()=>{stop();remaining=chosen;show();$("timerStatus").textContent="Cronômetro zerado"};
+render();show();if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js"));
+</script></body></html>
